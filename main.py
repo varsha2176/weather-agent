@@ -1,8 +1,10 @@
+import os
 import requests
 from flask import Flask, request, jsonify, render_template
 
 app = Flask(__name__)
 
+# Use your Visual Crossing API key directly here
 VISUAL_CROSSING_API_KEY = "Z26GFPBWVGQTV3ESDF7NAXXE9"
 
 def get_weather(city, date_str):
@@ -54,4 +56,5 @@ def weather():
     return jsonify(data)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
